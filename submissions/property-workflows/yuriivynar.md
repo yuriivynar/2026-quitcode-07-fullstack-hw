@@ -6,7 +6,8 @@
 - Команда: property-workflows
 - GitHub-логін: yuriivynar
 - Ваше репо: https://github.com/yuriivynar/property-workflows
-- SHA: 6bc21cd712f5e2e5bfef55cd8f0e546261afd419
+- SHA: 4d13688a7338e6d0a24573460b9ed5ba0129a177
+- SHA на дедлайн: 6bc21cd712f5e2e5bfef55cd8f0e546261afd419 (посилання нижче, закріплені на ньому, показують стан на дедлайн)
 - Репо вимог PM: https://github.com/solomchaak/property-workflows-spec
 - Прод-URL: https://property-workflows-eta.vercel.app
 
@@ -66,3 +67,16 @@ SHA з 37 AC зрізу 2 «реалізовано» 27, а 10 нових AC з 
 
 Стан `main` після цього — `5c4ef5bda555b91a524d2e2918bb687892262b5b`: 67 з 67 AC «реалізовано»
 (https://github.com/yuriivynar/property-workflows/blob/5c4ef5bda555b91a524d2e2918bb687892262b5b/docs/conformance.md).
+
+## Після рев'ю (27.11.2026)
+
+Поле SHA вище — поточний `main` із виправленнями за рев'ю; стан на дедлайн — «SHA на дедлайн».
+
+1. **Ролі в політиках читання шаблонів — явно**: admin — усі, manager — збережені, vendor — жодного (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/supabase/migrations/20261102133035_vendor_role.sql#L24-L45).
+2. **Дія редактора знає, що зміну записано**: 0 змінених рядків без помилки — «зміну не збережено», а не тихий успіх (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/src/app/templates/actions.ts#L42-L56; https://github.com/yuriivynar/property-workflows/pull/79).
+3. **Мутаційна таблиця для відмовних AC і точніший тест AC-EDITOR-11**: мутанти E11, E16, E29, TS-E26, TS-T16 — усі KILLED (таблиця — в описі https://github.com/yuriivynar/property-workflows/pull/79).
+4. **Одне правило порожньої назви**: `private.clean_name()` у базі й `cleanName` у застосунку, той самий набір пробільних символів (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/supabase/migrations/20261115134842_ws7_review_template_rules.sql; https://github.com/yuriivynar/property-workflows/pull/80). Там само позначку незбережених змін бачить лише admin.
+- **Два тести WS6, що перевіряли копію логіки** — переписано (https://github.com/yuriivynar/property-workflows/pull/79).
+- **Пізніші поради**: акаунт без ролі тепер `vendor`, а не `manager` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/supabase/migrations/20261126224855_least_privilege_defaults_and_document_fields.sql#L11); `database.types.ts` — згенерований CI файл (https://github.com/yuriivynar/property-workflows/pull/134).
+
+- Зелений CI на `main @ 4d13688`: https://github.com/yuriivynar/property-workflows/actions/runs/45981475618; smoke проду на тому самому коміті: https://github.com/yuriivynar/property-workflows/actions/runs/45981549148.
